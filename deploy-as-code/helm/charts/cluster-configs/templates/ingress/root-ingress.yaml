@@ -1,5 +1,5 @@
 {{- with index .Values "cluster-configs" "root-ingress" -}}
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
@@ -13,7 +13,10 @@ spec:
   - http:
       paths:
       - backend:
-          serviceName: {{ .serviceName }}
-          servicePort: {{ .servicePort }} 
-        path: /          
+          service:
+            name: {{ .serviceName }}
+            port:
+              number: {{ .servicePort }}
+        path: /
+        pathType: Prefix
 {{- end -}}
